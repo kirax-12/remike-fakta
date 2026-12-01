@@ -1,0 +1,315 @@
+/* Fakta Hari Ini — gaya editorial majalah di atas kertas hangat */
+:root {
+  --paper: #faf5ec;
+  --paper-card: #fffdf8;
+  --ink: #211a13;
+  --ink-soft: #5c5245;
+  --accent: #b3401e;
+  --accent-dark: #8f3315;
+  --line: #e3d9c6;
+  --gold: #c98f1b;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.6;
+}
+
+#app {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+/* ---------- masthead ---------- */
+.masthead {
+  text-align: center;
+  border-bottom: 3px double var(--ink);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.72rem;
+  color: var(--accent);
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+
+.masthead h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 7vw, 4.2rem);
+  line-height: 1.05;
+  margin: 0;
+  font-weight: 800;
+}
+
+.tagline {
+  color: var(--ink-soft);
+  max-width: 34rem;
+  margin: 0.85rem auto 0;
+  font-size: 1.02rem;
+}
+
+/* ---------- fakta hari ini ---------- */
+.daily {
+  margin-bottom: 2.25rem;
+}
+
+.daily-label {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--accent-dark);
+  font-size: 1.05rem;
+  margin-bottom: 0.6rem;
+}
+
+.daily-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.btn-random {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  border-radius: 999px;
+  padding: 0.6rem 1.3rem;
+  cursor: pointer;
+}
+
+.btn-random:hover {
+  background: var(--accent-dark);
+}
+
+.daily-hint {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+/* ---------- filter ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.75rem;
+}
+
+.chip {
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.35rem 0.95rem;
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: #f0e7d5;
+}
+
+.chip.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ---------- kartu fakta ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--ink);
+  border-radius: 6px;
+  padding: 1.25rem 1.35rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  box-shadow: 0 1px 3px rgba(33, 26, 19, 0.07);
+}
+
+.card-featured {
+  border-top: 6px solid var(--accent);
+  padding: 1.75rem 1.9rem 1.5rem;
+  box-shadow: 0 4px 18px rgba(33, 26, 19, 0.1);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.badge {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.card-title {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.card-featured .card-title {
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+}
+
+.card-text {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+  flex: 1;
+}
+
+.card-featured .card-text {
+  font-size: 1.08rem;
+  color: var(--ink);
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  border-top: 1px dashed var(--line);
+  padding-top: 0.7rem;
+}
+
+.source {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* tombol simpan — fitur utama, dibuat menonjol */
+.btn-save {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: #fdf3e0;
+  color: var(--accent-dark);
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  padding: 0.32rem 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-save:hover {
+  background: #fbe8c3;
+}
+
+.btn-save.is-saved {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #fff;
+}
+
+.btn-copy {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-copy:hover {
+  border-color: var(--ink);
+}
+
+.btn-copy.is-copied {
+  background: #e7f3e2;
+  border-color: #5d8a4a;
+  color: #3c6129;
+}
+
+/* ---------- keadaan kosong ---------- */
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  border: 2px dashed var(--line);
+  border-radius: 8px;
+  padding: 2.5rem 1.5rem;
+  color: var(--ink-soft);
+}
+
+.empty-title {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  color: var(--ink);
+  margin: 0 0 0.5rem;
+}
+
+.empty p {
+  margin: 0 auto;
+  max-width: 30rem;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 3px double var(--ink);
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+.footer p {
+  margin: 0;
+}
+
+@media (max-width: 560px) {
+  #app {
+    padding: 1.75rem 1rem 2.5rem;
+  }
+
+  .card-featured {
+    padding: 1.35rem 1.2rem 1.15rem;
+  }
+
+  .daily-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
